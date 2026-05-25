@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Green View Resort | Orchha's Tranquil Heritage Oasis</title>
+    <meta name="description" content="Discover serenity at Farm Green View Resort, Orchha. Featuring boutique rooms, a seasonal outdoor pool, evening bonfires, organic gardens, and historical excursions. Book your tranquil getaway today.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 22h20L12 2z" stroke-linejoin="round"/>
+                    <path d="M12 6l-6 11h12L12 6z" stroke-linejoin="round"/>
+                    <path d="M12 22V12" stroke-linecap="round"/>
+                    <circle cx="12" cy="14" r="2" fill="currentColor"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">Farm Green View</span>
+                    <span class="logo-subtitle">Resort • Orchha</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#rooms" class="nav-link">Rooms</a>
+                <a href="#amenities" class="nav-link">Amenities</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#booking" class="nav-link booking-btn-nav">Book Now</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <!-- Moon Icon (shows in light theme) -->
+                    <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- Sun Icon (shows in dark theme) -->
+                    <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="assets/hero_resort.png" alt="Farm Green View Resort Exterior">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="badge fade-in">Nature & Heritage Combined</div>
+            <h1 class="hero-title fade-in-delay">Discover Orchha's Tranquil Farm Oasis</h1>
+            <p class="hero-subtitle fade-in-delay-2">Surround yourself with lush green landscapes, a seasonal outdoor pool, and the majestic historical wonders of the Bundela kings.</p>
+            <div class="hero-ctas fade-in-delay-3">
+                <a href="#booking" class="btn btn-primary">Book Your Retreat</a>
+                <a href="#rooms" class="btn btn-secondary">Explore Luxury Rooms</a>
+            </div>
+        </div>
+
+        <!-- Quick Availability Check Widget -->
+        <div class="quick-check-wrapper container">
+            <div class="quick-check-card">
+                <div class="quick-check-grid">
+                    <div class="check-field">
+                        <label for="qc-room">Select Room</label>
+                        <select id="qc-room">
+                            <option value="garden-deluxe">Lush Garden Deluxe (₹2,999/night)</option>
+                            <option value="green-suite">Royal Green View Suite (₹4,499/night)</option>
+                            <option value="family-villa">Family Farm Villa (₹6,999/night)</option>
+                        </select>
+                    </div>
+                    <div class="check-field">
+                        <label for="qc-checkin">Check-In</label>
+                        <input type="date" id="qc-checkin">
+                    </div>
+                    <div class="check-field">
+                        <label for="qc-checkout">Check-Out</label>
+                        <input type="date" id="qc-checkout">
+                    </div>
+                    <div class="check-field">
+                        <label for="qc-guests">Guests</label>
+                        <select id="qc-guests">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="check-field btn-field">
+                        <button type="button" class="btn btn-primary btn-full" id="qc-submit-btn">Check Availability</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="about-text-content scroll-reveal">
+                    <div class="section-badge">Welcome to Serenity</div>
+                    <h2 class="section-title">Where Orchha's Royal History Meets Natural Tranquility</h2>
+                    <p class="section-desc">Located on Bagan Road near Chhardwari Mandir, **Farm Green View Resort** offers a peaceful sanctuary far enough from the hustle of the city, yet close enough to Orchha's grand historical monuments. We pair rural rustic charm with contemporary resort comforts.</p>
+                    <p class="section-desc">Spread across acres of lush farm greenery, our property features beautiful seasonal pools, outdoor bonfire grounds, a multi-cuisine garden restaurant, and state-of-the-art conference facilities to handle events of all types.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num">23</span>
+                            <span class="stat-label">Boutique Rooms</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">3.4★</span>
+                            <span class="stat-label">Guest Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Natural Air</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-wrapper scroll-reveal">
+                    <div class="about-image-card">
+                        <img src="assets/room_luxury.png" alt="Resort Room Detail" class="main-about-img">
+                        <div class="glass-floating-card">
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v4l3 3"></path>
+                            </svg>
+                            <div>
+                                <span class="card-title">Seasonal Pool & Bonfires</span>
+                                <span class="card-sub">Perfect for relaxing evenings</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="rooms section-padding bg-alt">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Bespoke Stays</div>
+                <h2 class="section-title">Rooms Designed for Supreme Comfort</h2>
+                <p class="section-subtitle">Choose from our 23 carefully maintained, spacious rooms. All feature private air conditioning, geyser baths, work desks, and refreshing green landscape views.</p>
+            </div>
+
+            <div class="grid grid-3 room-grid">
+                <!-- Room 1 -->
+                <div class="room-card scroll-reveal">
+                    <div class="room-image">
+                        <img src="assets/room_luxury.png" alt="Lush Garden Deluxe Room">
+                        <span class="room-price">₹2,999<small>/night</small></span>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Lush Garden Deluxe</h3>
+                        <p class="room-description">Wake up to stunning views of our organic gardens. Perfect for couples or solo travelers seeking nature's touch.</p>
+                        <div class="room-features">
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                2 Guests
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                                Garden View
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                                A/C & Geyser
+                            </div>
+                        </div>
+                        <div class="room-action">
+                            <a href="#booking" class="btn btn-secondary btn-full select-room-btn" data-room="garden-deluxe">Select Room</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="room-card scroll-reveal">
+                    <div class="room-image">
+                        <img src="assets/hero_resort.png" alt="Royal Green View Suite">
+                        <span class="room-price">₹4,499<small>/night</small></span>
+                        <div class="badge-card-top">Popular</div>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Royal Green View Suite</h3>
+                        <p class="room-description">Spacious layout featuring premium hand-crafted teak furniture, deep sofa seating, a mini-fridge, and large balconies.</p>
+                        <div class="room-features">
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                3 Guests
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 0-6 0z"></path></svg>
+                                Panoramic View
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+                                Mini Fridge
+                            </div>
+                        </div>
+                        <div class="room-action">
+                            <a href="#booking" class="btn btn-secondary btn-full select-room-btn" data-room="green-suite">Select Room</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="room-card scroll-reveal">
+                    <div class="room-image">
+                        <img src="assets/resort_pool.png" alt="Family Farm Villa">
+                        <span class="room-price">₹6,999<small>/night</small></span>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Family Farm Villa</h3>
+                        <p class="room-description">A detached luxury cottage with private terrace access, large living space, electric kettles, and immediate access to the pool.</p>
+                        <div class="room-features">
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                Up to 6 Guests
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                Private Access
+                            </div>
+                            <div class="feature-tag">
+                                <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                Sofa Seating
+                            </div>
+                        </div>
+                        <div class="room-action">
+                            <a href="#booking" class="btn btn-secondary btn-full select-room-btn" data-room="family-villa">Select Room</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="amenities section-padding">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Resort Experience</div>
+                <h2 class="section-title">Designed For Relaxation and Leisure</h2>
+                <p class="section-subtitle">Enjoy high-end hotel amenities designed to elevate your stay, whether you're traveling for a family holiday or a business retreat.</p>
+            </div>
+
+            <div class="grid grid-3 amenity-grid">
+                <!-- Amenity 1 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h20M2 21h20M2 12c4-2 6-2 10 0s6 2 10 0" stroke-linecap="round"></path>
+                            <path d="M12 3v9" stroke-linecap="round"></path>
+                            <path d="M6 7h12" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">Seasonal Outdoor Pool</h3>
+                    <p class="amenity-desc">Take a refreshing dip in our crystal-clear pool, surrounded by tropical greens and sun loungers under the Orchha sun.</p>
+                </div>
+
+                <!-- Amenity 2 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">Lush Gardens & Bonfires</h3>
+                    <p class="amenity-desc">Unwind around a crackling wood bonfire at night, set against the backdrop of our expansive green manicured gardens.</p>
+                </div>
+
+                <!-- Amenity 3 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                            <line x1="6" y1="1" x2="6" y2="4"></line>
+                            <line x1="10" y1="1" x2="10" y2="4"></line>
+                            <line x1="14" y1="1" x2="14" y2="4"></line>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">On-Site Restaurant</h3>
+                    <p class="amenity-desc">Indulge in delicious local cuisines and North Indian specialties prepared fresh at our garden restaurant or delivered to your room.</p>
+                </div>
+
+                <!-- Amenity 4 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">Conference & Banquet Halls</h3>
+                    <p class="amenity-desc">Perfect venue for destination weddings, corporate training seminars, and intimate group celebrations with full audio-visual setups.</p>
+                </div>
+
+                <!-- Amenity 5 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">Wi-Fi & Power Backup</h3>
+                    <p class="amenity-desc">Stay connected while surrounded by nature. Our resort has backup generators and high-speed Wi-Fi throughout the common zones.</p>
+                </div>
+
+                <!-- Amenity 6 -->
+                <div class="amenity-card scroll-reveal">
+                    <div class="amenity-icon-wrapper">
+                        <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">CCTV & Doctor-on-Call</h3>
+                    <p class="amenity-desc">Your safety is our top priority. We feature 24/7 round-the-clock guards, complete CCTV coverage, and secure guest parking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section-padding bg-alt">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Visual Tour</div>
+                <h2 class="section-title">Glimpse of Farm Green View & Orchha</h2>
+                <p class="section-subtitle">Click on any image to open the high-resolution lightbox view and take a closer look at our resort property and nearby historic spots.</p>
+            </div>
+
+            <div class="gallery-grid scroll-reveal">
+                <div class="gallery-item" data-src="assets/hero_resort.png">
+                    <img src="assets/hero_resort.png" alt="Resort Twilight Front Lawn View">
+                    <div class="gallery-hover">
+                        <span class="gallery-zoom-icon">+</span>
+                        <span class="gallery-caption">Twilight Front Lawn View</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-src="assets/room_luxury.png">
+                    <img src="assets/room_luxury.png" alt="Rustic-Modern Premium Bedroom">
+                    <div class="gallery-hover">
+                        <span class="gallery-zoom-icon">+</span>
+                        <span class="gallery-caption">Premium Sandstone Room</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-src="assets/resort_pool.png">
+                    <img src="assets/resort_pool.png" alt="Outdoor Pool Scenic View">
+                    <div class="gallery-hover">
+                        <span class="gallery-zoom-icon">+</span>
+                        <span class="gallery-caption">Crystal-Clear Swimming Pool</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-src="assets/orchha_chhatris.png">
+                    <img src="assets/orchha_chhatris.png" alt="Historic Chhatris of Orchha">
+                    <div class="gallery-hover">
+                        <span class="gallery-zoom-icon">+</span>
+                        <span class="gallery-caption">Majestic Orchha Cenotaphs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Engine Section -->
+    <section id="booking" class="booking section-padding">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Interactive Planner</div>
+                <h2 class="section-title">Plan Your Stay & Estimate Price</h2>
+                <p class="section-subtitle">Customize your Orchha retreat. Adjust dates, room classes, and premium additions to see a live cost breakdown before booking.</p>
+            </div>
+
+            <div class="grid grid-custom scroll-reveal">
+                <!-- Booking Form Panel -->
+                <div class="booking-card form-panel">
+                    <h3 class="panel-title">Reservation Details</h3>
+                    <form id="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bk-room">Select Accommodation</label>
+                                <select id="bk-room" required>
+                                    <option value="garden-deluxe" data-price="2999">Lush Garden Deluxe (₹2,999/night)</option>
+                                    <option value="green-suite" data-price="4499">Royal Green View Suite (₹4,499/night)</option>
+                                    <option value="family-villa" data-price="6999">Family Farm Villa (₹6,999/night)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row grid grid-2">
+                            <div class="form-group">
+                                <label for="bk-checkin">Check-In Date</label>
+                                <input type="date" id="bk-checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bk-checkout">Check-Out Date</label>
+                                <input type="date" id="bk-checkout" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row grid grid-2">
+                            <div class="form-group">
+                                <label for="bk-guests">Total Guests</label>
+                                <select id="bk-guests" required>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5+ Guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bk-phone">Contact Number</label>
+                                <input type="tel" id="bk-phone" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-group-label">Customize Experience (Optional Extras)</label>
+                            <div class="addons-list">
+                                <label class="addon-item">
+                                    <input type="checkbox" id="add-tour" class="addon-checkbox" data-price="1200">
+                                    <span class="addon-custom-box"></span>
+                                    <span class="addon-name">Guided Orchha Heritage Tour <small>(+₹1,200 total)</small></span>
+                                </label>
+                                <label class="addon-item">
+                                    <input type="checkbox" id="add-dinner" class="addon-checkbox" data-price="500">
+                                    <span class="addon-custom-box"></span>
+                                    <span class="addon-name">All-inclusive Organic Dining Plan <small>(+₹500 / night)</small></span>
+                                </label>
+                                <label class="addon-item">
+                                    <input type="checkbox" id="add-bbq" class="addon-checkbox" data-price="1500">
+                                    <span class="addon-custom-box"></span>
+                                    <span class="addon-name">Poolside Bonfire BBQ Evening <small>(+₹1,500 total)</small></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="confirm-booking-btn">Submit Booking Request</button>
+                    </form>
+                </div>
+
+                <!-- Price Calculator Panel -->
+                <div class="booking-card summary-panel">
+                    <h3 class="panel-title">Estimate Summary</h3>
+                    
+                    <div class="pricing-breakdown">
+                        <div class="price-line">
+                            <span class="line-label" id="summary-room-label">Lush Garden Deluxe</span>
+                            <span class="line-value" id="summary-room-cost">₹2,999</span>
+                        </div>
+                        <div class="price-line sub-line">
+                            <span class="line-label">Nights</span>
+                            <span class="line-value" id="summary-nights">1 night(s)</span>
+                        </div>
+                        <div class="price-line">
+                            <span class="line-label">Base Lodging Total</span>
+                            <span class="line-value" id="summary-lodging-total">₹2,999</span>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="price-line">
+                            <span class="line-label">Add-ons & Extras</span>
+                            <span class="line-value" id="summary-addons-total">₹0</span>
+                        </div>
+                        <div class="addons-breakdown-list" id="summary-addons-list">
+                            <!-- Populated dynamically -->
+                            <p class="empty-addons">No extra services selected</p>
+                        </div>
+                        
+                        <div class="divider highlight-divider"></div>
+                        
+                        <div class="price-line total-line">
+                            <span class="line-label">Estimated Total</span>
+                            <span class="line-value" id="summary-estimated-total">₹2,999</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-guarantee">
+                        <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <p><strong>No Immediate Charge:</strong> This is a booking inquiry. Our team will check actual vacancy and contact you to finalize.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="reviews" class="testimonials section-padding bg-alt">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Guest Book</div>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <p class="section-subtitle">Real experiences shared by travelers who stayed at our sanctuary in Orchha.</p>
+            </div>
+
+            <div class="grid grid-3 reviews-grid scroll-reveal">
+                <div class="review-card">
+                    <div class="rating-stars">★★★★☆</div>
+                    <p class="review-text">"Located a bit outside the main city area, which was exactly what we wanted! It is quiet, peaceful, and surrounded by farms. The seasonal pool was clean, and the staff helped us arrange a local guide."</p>
+                    <div class="review-author">
+                        <strong>Rohan Sharma</strong>
+                        <span>Traveler, New Delhi</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="rating-stars">★★★★★</div>
+                    <p class="review-text">"Lovely estate with vast green lawns. The bonfire setup in the evening was spectacular under the stars. Rooms are clean, A/C works well, and we got hot water constantly from the geysers."</p>
+                    <div class="review-author">
+                        <strong>Aditi Goel</strong>
+                        <span>Family Trip, Mumbai</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="rating-stars">★★★★☆</div>
+                    <p class="review-text">"Spacious suite room with great garden view. The staff was incredibly warm and served fresh breakfast directly. Very close to Chhardwari Mandir. Perfect weekend rejuvenation!"</p>
+                    <div class="review-author">
+                        <strong>Dr. Sanjay Mishra</strong>
+                        <span>Weekend Stay, Jhansi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                <div class="section-badge text-center">Find Us</div>
+                <h2 class="section-title">Plan Your Visit to Orchha</h2>
+                <p class="section-subtitle">Get in touch with us directly for customized bookings, weddings, or corporate retreats.</p>
+            </div>
+
+            <div class="grid grid-custom scroll-reveal">
+                <!-- Contact Details -->
+                <div class="contact-details-panel">
+                    <div class="contact-info-list">
+                        <!-- Card Location -->
+                        <div class="contact-info-item">
+                            <div class="info-icon-wrapper">
+                                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Our Location</h4>
+                                <p>Bagan Road, Near Chhardwari Mandir, Orchha, Madhya Pradesh 472246, India</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Phone -->
+                        <div class="contact-info-item">
+                            <div class="info-icon-wrapper">
+                                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Call For Bookings</h4>
+                                <p>+91 78604 03110 / +91 99368 45678</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Email -->
+                        <div class="contact-info-item">
+                            <div class="info-icon-wrapper">
+                                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Email Enquiries</h4>
+                                <p>bookings@farmgreenvieworchha.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Form -->
+                    <div class="quick-inquiry-box">
+                        <h4>Send Quick Message</h4>
+                        <form id="inquiry-form">
+                            <div class="grid grid-2">
+                                <input type="text" placeholder="Your Name" required>
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                            <textarea placeholder="Write your message here..." rows="3" required></textarea>
+                            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Google Maps Frame -->
+                <div class="map-panel">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.2858178125867!2d78.60145617616142!3d25.33996412534575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39777918e0eab529%3A0x85f569a5037ed18c!2sFarm%20Green%20View%20Resort%2C%20Orchha!5e0!3m2!1sen!2sin!4v1716616000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo footer-logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 22h20L12 2z" stroke-linejoin="round"/>
+                        <path d="M12 6l-6 11h12L12 6z" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Farm Green View</span>
+                </a>
+                <p class="footer-desc">Experience Orchha's majestic past while nestled in the comfort of nature. Your serene escape from daily life.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#rooms">Our Rooms</a></li>
+                    <li><a href="#amenities">Amenities</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Local Attractions</h4>
+                <ul>
+                    <li><a href="https://www.google.com/maps/place/Orchha+Fort" target="_blank">Orchha Fort Complex</a></li>
+                    <li><a href="https://www.google.com/maps/place/Chhatris+of+Orchha" target="_blank">Royal Cenotaphs (Chhatris)</a></li>
+                    <li><a href="https://www.google.com/maps/place/Ram+Raja+Temple" target="_blank">Ram Raja Mandir</a></li>
+                    <li><a href="https://www.google.com/maps/place/Betwa+River" target="_blank">Betwa River Rafting</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                    </a>
+                </div>
+                <p class="maps-redirect">
+                    <a href="https://www.google.com/maps/place/Farm+Green+View+Resort,+Orchha/data=!4m10!3m9!1s0x39777918e0eab529:0x85f569a5037ed18c!5m2!4m1!1i2!8m2!3d25.3399594!4d78.6040311!16s%2Fg%2F11fy_pt9j9!19sChIJKbXq4Bh5dzkRjNF-A6Vp9YU?authuser=0&hl=en&rclk=1" target="_blank" class="maps-btn">
+                        <svg class="maps-btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        View on Google Maps
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Farm Green View Resort. Developed as a premium heritage retreat. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Lightbox Zoomed View">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-modal-card">
+            <div class="success-icon-animation">
+                <svg viewBox="0 0 52 52" class="checkmark">
+                    <circle cx="26" cy="26" r="25" fill="none" class="checkmark-circle"/>
+                    <path d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none" class="checkmark-check"/>
+                </svg>
+            </div>
+            <h3 class="modal-title">Inquiry Submitted!</h3>
+            <p class="modal-desc">Thank you. Your booking request for <strong id="modal-room-name">Room</strong> has been registered. We have sent an email confirmation estimate of <span class="highlight-price" id="modal-total-price">₹0</span> to your details.</p>
+            <p class="modal-subtext">Our front desk coordinator will contact you via phone (<span id="modal-phone">phone</span>) within the next 2 hours to confirm room availability and complete payment.</p>
+            <button class="btn btn-primary" id="closeModalBtn">Done</button>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
